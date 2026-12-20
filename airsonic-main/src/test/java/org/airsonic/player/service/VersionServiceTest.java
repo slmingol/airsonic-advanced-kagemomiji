@@ -35,6 +35,7 @@ import java.util.Properties;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 @Tag("EmbeddedTestCategory")
 @ExtendWith(MockitoExtension.class)
@@ -87,12 +88,16 @@ public class VersionServiceTest {
     @Test
     public void testIsNewFinalVersionAvailable() throws Exception {
         VersionService versionService = new VersionService();
+        // Needs a published release in the fork repo. Skip when none exists.
+        assumeTrue(versionService.getLatestFinalVersion() != null);
         assertTrue(versionService.isNewFinalVersionAvailable());
     }
 
     @Test
     public void testIsNewBetaVersionAvailable() throws Exception {
         VersionService versionService = new VersionService();
+        // Needs a published pre-release in the fork repo. Skip when none exists.
+        assumeTrue(versionService.getLatestBetaVersion() != null);
         assertTrue(versionService.isNewBetaVersionAvailable());
     }
 }

@@ -17,7 +17,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Repository
-public interface AlbumRepository extends JpaRepository<Album, Integer> {
+public interface AlbumRepository extends JpaRepository<Album, Integer>, org.springframework.data.jpa.repository.JpaSpecificationExecutor<Album> {
 
     public Optional<Album> findByArtistAndName(String artist, String name);
 
