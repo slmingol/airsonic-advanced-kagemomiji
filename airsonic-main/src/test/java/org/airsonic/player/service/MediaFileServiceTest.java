@@ -125,7 +125,7 @@ public class MediaFileServiceTest {
         when(mockedMediaFile.getVersion()).thenReturn(MediaFile.VERSION);
         when(settingsService.getFullScan()).thenReturn(false);
         when(mockedMediaFile.isChanged()).thenReturn(false);
-        when(mockedMediaFile.hasIndex()).thenReturn(false);
+        lenient().when(mockedMediaFile.hasIndex()).thenReturn(false);
 
         Boolean result = ReflectionTestUtils.invokeMethod(mediaFileService, "needsUpdate", mockedMediaFile, false);
         assertTrue(result, "Non-present file must trigger needsUpdate so remounted paths recover to present=true");

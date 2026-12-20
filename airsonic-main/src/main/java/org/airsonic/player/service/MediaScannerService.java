@@ -521,7 +521,7 @@ public class MediaScannerService {
         // When an artist separator is configured, split multi-artist tags and index each artist separately.
         String separators = settingsService.getArtistSeparators();
         if (StringUtils.isNotEmpty(separators)) {
-            String[] splitArtists = StringUtils.split(file.getAlbumArtist(), separators);
+            String[] splitArtists = StringUtils.split(artistName, separators);
             if (splitArtists.length > 1) {
                 for (String splitArtist : splitArtists) {
                     String trimmed = StringUtils.trim(splitArtist);
@@ -533,7 +533,7 @@ public class MediaScannerService {
             }
         }
 
-        updateSingleArtist(file.getAlbumArtist(), grandParent, file, musicFolder, lastScanned, albumCount, artists);
+        updateSingleArtist(artistName, grandParent, file, musicFolder, lastScanned, albumCount, artists);
     }
 
     private void updateSingleArtist(String artistName, MediaFile grandParent, MediaFile file, MusicFolder musicFolder,

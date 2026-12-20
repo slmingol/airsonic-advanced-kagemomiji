@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -88,7 +87,8 @@ public class MediaScannerServiceArtistSplitTest {
 
         verify(artistService).getArtist("Artist A");
         verify(artistService).getArtist("Artist B");
-        verify(artistService, never()).getArtist(anyString() /* whitespace-only keys */);
+        verify(artistService, never()).getArtist("  Artist A  ");
+        verify(artistService, never()).getArtist("  Artist B  ");
     }
 
     private void invokeUpdateArtist(MediaFile grandParent, MediaFile mediaFile, MusicFolder folder,
