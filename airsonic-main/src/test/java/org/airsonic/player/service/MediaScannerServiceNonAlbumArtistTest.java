@@ -38,6 +38,8 @@ public class MediaScannerServiceNonAlbumArtistTest {
     @Mock private AirsonicScanConfig scanConfig;
 
     private MediaScannerService buildService() {
+        // -1 disables auto scan, so the constructor does not start a scan
+        when(settingsService.getIndexCreationInterval()).thenReturn(-1);
         return new MediaScannerService(settingsService, indexManager, playlistFileService,
                 mediaFileService, mediaFolderService, coverArtService, artistService,
                 albumService, taskService, messagingTemplate, scanConfig);

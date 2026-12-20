@@ -47,6 +47,8 @@ public class MediaScannerServiceArtistSplitTest {
 
     @BeforeEach
     void setUp() {
+        // -1 disables auto scan, so the constructor does not start a scan
+        when(settingsService.getIndexCreationInterval()).thenReturn(-1);
         service = new MediaScannerService(settingsService, indexManager, playlistFileService,
                 mediaFileService, mediaFolderService, coverArtService, artistService,
                 albumService, taskService, messagingTemplate, scanConfig);

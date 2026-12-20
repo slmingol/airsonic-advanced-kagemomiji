@@ -39,7 +39,7 @@ class LyricsWSControllerTest {
     void setUp() {
         mediaFile = new MediaFile();
         mediaFile.setId(42);
-        when(user.getName()).thenReturn("alice");
+        lenient().when(user.getName()).thenReturn("alice");
     }
 
     @Test
